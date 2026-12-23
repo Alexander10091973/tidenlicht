@@ -7,6 +7,8 @@ export const PLAY_URL = 'https://alexander10091973.github.io/tidenlicht/'; // ö
 const PREFIX = 'tidenlicht-', ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const normCode = c => String(c).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
 export const roomURL = (c, watch) => (window.claude ? PLAY_URL : location.origin + location.pathname) + '?raum=' + c + (watch ? '&zuschauen=1' : '');
+// Öffnet die Android-App im selben Raum. Ohne installierte App bleibt der Browser auf der Einladung.
+export const appURL = (c, watch) => `intent://raum/${c}${watch ? '?zuschauen=1' : ''}#Intent;scheme=tidenlicht;package=io.github.alexander10091973.tidenlicht;S.browser_fallback_url=${encodeURIComponent(roomURL(c, watch))};end`;
 const mkCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => ABC[b % ABC.length]).join('');
 const num = (v, a, b, d = 0) => { v = Number(v); return Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d; }, int = (v, a, b, d) => Math.round(num(v, a, b, d)), txt = v => String(v ?? '').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, '').slice(0, 16), side = v => v === 'T' ? 'T' : 'L', foe = s => s === 'L' ? 'T' : 'L';
 const err = key => Object.assign(new Error(key), { key });

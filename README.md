@@ -32,6 +32,10 @@ Es gibt keinen Build-Schritt. Zum Ausprobieren genügt ein Webserver im Ordner, 
 
 Online-Test mit zwei Spielern und Zuschauer: `node test/net.mjs`. Mit `TL=de-DE` davor laufen die Browser-Tests auf Deutsch.
 
+## Android-App
+
+`android/` enthält eine schlanke App, die das Spiel mitbringt. Gegen den Computer läuft sie ohne Internet, online ist sie mit der Webseite verbunden. Gebaut wird mit `android/build.sh` (Aufruf steht in der Datei). Der Schlüssel zum Signieren liegt bewusst nicht im Repository.
+
 ## Lizenzen fremder Teile
 
 Three.js (`vendor/LICENSE`), PeerJS (`vendor/LICENSE-peerjs.txt`), Schriften Alegreya Sans und Grenze Gotisch (`vendor/OFL-*.txt`).
