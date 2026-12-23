@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -37,6 +38,7 @@ public class MainActivity extends Activity {
 
     private FrameLayout root;
     private WebView web;
+    private long lastCrash;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -192,7 +194,12 @@ public class MainActivity extends Activity {
         public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
             root.removeAllViews();
             v.destroy();
+            // Einmal neu starten ist harmlos, bei wiederholten Abstürzen lieber beenden als endlos neu laden.
+            long now = SystemClock.elapsedRealtime();
+            boolean again = lastCrash != 0 && now - lastCrash < 60_000;
+            lastCrash = now;
             open(HOME);
+            if (again) finish();
             return true;
         }
     }
