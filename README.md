@@ -30,6 +30,8 @@ Deux peuples se disputent un phare pendant une longue nuit. Un jeu de stratégie
 
 Es gibt keinen Build-Schritt. Zum Ausprobieren genügt ein Webserver im Ordner, etwa `python3 -m http.server`. Die Tests brauchen `npm install` und einen installierten Chromium. `DESIGN.md`, `ENV.md` und `AUDIO.md` beschreiben den Aufbau.
 
+Online-Test mit zwei Spielern und Zuschauer: `node test/net.mjs`. Mit `TL=de-DE` davor laufen die Browser-Tests auf Deutsch.
+
 ## Lizenzen fremder Teile
 
 Three.js (`vendor/LICENSE`), PeerJS (`vendor/LICENSE-peerjs.txt`), Schriften Alegreya Sans und Grenze Gotisch (`vendor/OFL-*.txt`).
