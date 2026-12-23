@@ -1,0 +1,8 @@
+{
+  "name": "tidenlicht",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/lang.mjs && node test/sim.mjs" },
+  "devDependencies": { "peer": "^1.0.2", "playwright-core": "^1.66.1" }
+}

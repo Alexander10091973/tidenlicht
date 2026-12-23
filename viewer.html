@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf8><style>body{margin:0;background:#07282c}</style><script type=importmap>{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type=module>
+import {THREE,makeEnv,standardLights,beam} from './js/kit.js';
+// ?mod=js/fig_x.js&id=foo&pose=idle|move|attack|special|hurt|death  -> 2x2: Spielansicht, vorn, Seite, hinten.   pose=strip -> 8 Phasen in Spielansicht
+const q=new URLSearchParams(location.search),mod=await import('./'+q.get('mod'));const F=mod.figures[q.get('id')];
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(1200,1000);r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.25;document.body.append(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x0d3a40);s.environment=makeEnv(r);s.environmentIntensity=.8;standardLights(s,4);
+const fl=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,.2,6),new THREE.MeshStandardMaterial({color:0x4b6a6c,roughness:.9}));fl.position.y=-.1;fl.receiveShadow=true;s.add(fl);
+beam.uC.value.set(-20,20);beam.uPhi.value=q.get('lit')==='1'?-Math.PI/4:Math.PI/4;
+const fig=F.build();s.add(fig.root);window.tris=fig.tris;let dc=0;fig.root.traverse(o=>o.isMesh&&dc++);window.meshes=dc;
+const pose=q.get('pose')||'idle',base={t:0,dt:1/60,move:0,attack:-1,special:-1,hurt:0,death:-1};
+const H=F.height||2,c=new THREE.PerspectiveCamera(24,1.2,.1,60);r.setScissorTest(true);
+const st=(p,u)=>{const o={...base,t:.6+u*1.7};if(p==='move')o.move=1;if(p==='attack')o.attack=u;if(p==='special')o.special=u;if(p==='hurt')o.hurt=1-u;if(p==='death')o.death=u;return o};
+const shot=(x,y,w,h,dir,o)=>{for(let i=0;i<20;i++)F.animate(fig,{...o,t:o.t-(19-i)/60});c.aspect=w/h;c.updateProjectionMatrix();const d=H*3.2+2;c.position.set(dir[0]*d,H*.5+dir[1]*d,dir[2]*d);c.lookAt(0,H*.46,0);r.setViewport(x,y,w,h);r.setScissor(x,y,w,h);r.render(s,c)};
+if(pose==='strip'){const ps=['move','move','attack','attack','attack','special','special','death'],us=[.2,.45,.15,.45,.75,.35,.7,.8];ps.forEach((p,i)=>shot((i%4)*300,i<4?500:0,300,500,[.5,.62,.62],st(p,us[i])))}
+else{const o=st(pose,+(q.get('u')||.5));shot(0,500,600,500,[.5,.62,.62],o);shot(600,500,600,500,[0,.08,1],o);shot(0,0,600,500,[1,.08,0],o);shot(600,0,600,500,[-.5,.4,-.8],o)}
+document.title='ready';
+</script>

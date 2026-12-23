@@ -1,0 +1,2 @@
+import {THREE,G,M,joint,add,pair,bake} from './kit.js';
+export const figures={demo:{height:1.8,build(){const r=new THREE.Group(),b=joint(r,'body',0,.9,0);add(b,G.lathe([[0,-.4],[.35,-.35],[.4,.1],[.2,.5],[0,.55]]),M(0xb8863a,{m:1,r:.3}));add(b,G.box(.3,.3,.3),M(0xc03a2b),[.5,0,0]);pair(b,G.tube([[.3,.3,0],[.6,.4,.2],[.8,.1,.5]],u=>.1*(1-u*.7)),M(0x66ffdd,{e:1}),[0,0,0]);add(b,G.ball(.3),M(0x88ccff,{o:.4,r:.1}),[0,.7,0]);return bake(r)},animate(f,s){f.j.body.position.y=.9+Math.sin(s.t*3)*.04}}};

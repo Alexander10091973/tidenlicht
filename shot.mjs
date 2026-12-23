@@ -1,0 +1,8 @@
+// node shot.mjs "<url-pfad>" <ausgabe.png> [breite hoehe]   (startet eigenen Server auf zufälligem Port)
+import http from 'http';import fs from 'fs';import path from 'path';import {chromium} from 'playwright-core';
+const T={'.js':'text/javascript','.html':'text/html','.png':'image/png'};const dir=path.dirname(new URL(import.meta.url).pathname);
+const sv=http.createServer((q,r)=>{const f=path.join(dir,decodeURIComponent(q.url.split('?')[0]));fs.readFile(f,(e,b)=>{r.writeHead(e?404:200,{'content-type':T[path.extname(f)]||'text/plain'});r.end(b)})}).listen(0,'127.0.0.1');await new Promise(r=>sv.on('listening',r));
+const [,,u,out,w=1200,h=1000]=process.argv;const b=await chromium.launch({executablePath:'/opt/pw-browsers/chromium',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}).catch(()=>chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}));
+const p=await b.newPage({viewport:{width:+w,height:+h}});p.on('console',m=>['error','warning'].includes(m.type())&&!/GPU stall|ReadPixels/.test(m.text())&&console.log(m.type(),m.text().slice(0,900)));p.on('pageerror',e=>console.log('PAGEERROR',e.message,e.stack?.split('\n')[1]));
+await p.goto(`http://127.0.0.1:${sv.address().port}/${u}`);await p.waitForFunction(()=>document.title==='ready',{timeout:90000}).catch(()=>console.log('timeout: page never became ready'));
+await p.screenshot({path:out});console.log(await p.evaluate(()=>JSON.stringify({tris:window.tris,meshes:window.meshes,info:window.info})));await b.close();sv.close();

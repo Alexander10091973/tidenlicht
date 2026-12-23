@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>Tidenlicht</title>
+<meta name="claude:search" content="Tidenlicht ist ein deutschsprachiges 3D-Strategiespiel im Browser. Auf einem Sechseckbrett rund um einen Leuchtturm kämpfen Lampenwacht und Tiefenvolk um Signalsteine, umstrittene Felder werden in einer Echtzeit-Arena entschieden. Isometrische Ansicht bei Nacht auf See, Touch und Tastatur, gegen den Computer oder zu zweit an einem Gerät. Brettspiel, Taktik, Arenakampf.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head>
+<body>
+<canvas id="gl" style="opacity:0"></canvas>
+<div id="bars"></div>
+<div id="veil"></div>
+
+<header id="hud" hidden>
+  <div id="gauge" role="img" data-al="gauge"><i id="gL"></i><i id="gT"></i><b id="needle"></b></div>
+  <div class="row"><span id="gLt"></span><strong id="turnT"></strong><span id="gTt"></span></div>
+  <p id="who" role="status"></p>
+</header>
+<button id="menuB" class="round" hidden data-al="ctl.menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div id="sndB" hidden><button class="round" data-snd="mOn"></button><button class="round" data-snd="sOn"></button></div>
+<p id="toast" role="status"></p>
+
+<footer id="dock" hidden>
+  <div id="card"></div>
+  <div id="rites" hidden></div>
+  <div class="row"><button id="riteB"></button><button id="endB" class="pri"></button></div>
+</footer>
+
+<section id="fight" hidden>
+  <div class="fb" id="fb0"><canvas width="96" height="96"></canvas><div><span></span><div class="hp"><i></i><b></b></div></div></div>
+  <div class="fb" id="fb1"><canvas width="96" height="96"></canvas><div><span></span><div class="hp"><i></i><b></b></div></div></div>
+  <div class="pad" id="pad0"><div class="stick"><i></i><em data-t="ctl.walk"></em></div><div class="btns"><button class="bD" data-t="ctl.dodge"></button><button class="bS"></button><button class="bA"></button></div></div>
+  <div class="pad" id="pad1"><div class="stick"><i></i><em data-t="ctl.walk"></em></div><div class="btns"><button class="bD" data-t="ctl.dodge"></button><button class="bS"></button><button class="bA"></button></div></div>
+  <div id="guide" hidden><b id="guideN"></b><p id="guideT" role="status"></p><button id="guideX" data-t="train.skip"></button></div>
+  <button id="pauseB" class="round" data-al="ctl.pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+</section>
+<div id="count"></div>
+
+<main id="title" class="full"><div class="tt"><h1>Tidenlicht</h1><p data-t="tagline"></p></div>
+  <nav id="nav"><p id="load">…</p></nav></main>
+<div id="sheet" class="full" hidden><div class="paper"></div></div>
+<script>addEventListener('error',e=>{const l=document.getElementById('load');if(l)l.textContent='Error: '+(e.message||'file missing')+' ↻'},true)</script>
+<script type="module" src="js/main.js"></script>
+</body></html>

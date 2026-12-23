@@ -1,0 +1,12 @@
+import {UNITS} from '../js/data.js';import * as C from '../js/combat.js';import * as Ru from '../js/rules.js';import fs from 'fs';
+const obs=[{x:0,z:0,r:.75},{x:4,z:3,r:.8},{x:-4,z:-3,r:.8},{x:5,z:-4,r:.7},{x:-5,z:4,r:.7},{x:-7,z:0,r:.7},{x:7,z:0,r:.7}];
+const L=Object.keys(UNITS).filter(k=>UNITS[k].side==='L'),T=Object.keys(UNITS).filter(k=>UNITS[k].side==='T');const M={};let tt=0,nn=0,lng=0;const N=+(process.argv[2]??40);
+if(N>0){console.log(''.padEnd(11),T.map(t=>t.padStart(9)).join(''));
+const row={},col={};
+for(const l of L){M[l]={};let o='';for(const t of T){let w=0;for(let k=0;k<N;k++){const r=C.autoFight({a:{t:l,hp:UNITS[l].hp},d:{t,hp:UNITS[t].hp},light:0,obstacles:obs},[2,2]);w+=r.winner==='L';tt+=r.t;nn++;lng=Math.max(lng,r.t)}const p=(w+1)/(N+2),g=Math.log(p/(1-p));M[l][t]=+g.toFixed(2);(M[t]||={})[l]=-M[l][t];o+=(w/N*100).toFixed(0).padStart(9);row[l]=(row[l]||0)+w/N/6;col[t]=(col[t]||0)+1/6-w/N/6}console.log(l.padEnd(11),o,'  ø',(row[l]*100).toFixed(0))}
+console.log('T ø',T.map(t=>t+' '+(col[t]*100).toFixed(0)).join(', '),'avg fight s',(tt/nn).toFixed(1),'max',lng.toFixed(0));
+for(const li of[1,-1]){let w=0,n=0;for(const l of L)for(const t of T)for(let k=0;k<6;k++){n++;w+=C.autoFight({a:{t:l,hp:UNITS[l].hp},d:{t,hp:UNITS[t].hp},light:li,obstacles:obs},[2,2]).winner==='L'}console.log('light',li,'L wins',(w/n*100).toFixed(0))}
+fs.writeFileSync(new URL('../js/matrix.js',import.meta.url),'// Aus Simulationen (test/sim.mjs): Stärke im direkten Duell als Log-Quote\nexport const matrix = '+JSON.stringify(M)+';\n');Ru.setMatrix(M);
+}else Ru.setMatrix((await import('../js/matrix.js')).matrix);
+const G=+(process.argv[3]??20),res={L:0,T:0},rs=[],by={},rites={},ms=[];for(let g=0;g<G;g++){const S=Ru.newGame();let fights=0,guard=0;while(!S.winner&&S.round<60&&guard++<900){const t0=performance.now(),a=Ru.think(S,2);ms.push(performance.now()-t0);if(a.k==='end'||S.acts<=0){Ru.endTurn(S);continue}if(a.k==='rite'){rites[a.id]=(rites[a.id]||0)+1;if(!Ru.rite(S,a.id,a.h,a.h2))throw a}else{const u=S.units.find(x=>x.id===a.u);if(!Ru.move(S,u,a.h))throw a;if(S.fight){fights++;const A=S.units.find(x=>x.id===S.fight.a),D=S.units.find(x=>x.id===S.fight.d);const r=C.autoFight({a:A,d:D,light:Ru.light(S,S.fight.h),obstacles:obs},[2,2]);Ru.resolve(S,r.winner,r.hp)}}if(S.acts<=0&&!S.winner)Ru.endTurn(S)}res[S.winner]=(res[S.winner]||0)+1;rs.push(S.round+'/'+fights+'/'+S.gauge)}
+console.log(res,'round/fights/gauge',rs.join(' '),rites,'think ms max',Math.max(...ms).toFixed(0));
